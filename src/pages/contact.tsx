@@ -65,7 +65,7 @@ export function ContactPage() {
         <ContactCard
           id="contact-cv"
           title="Curriculum Vitae"
-          description="Aggiornato a ottobre 2026, disponibile in italiano e in inglese."
+          description="Disponibile per il download in italiano e in inglese (PDF)."
         >
           {CURRICULUM_FILES.map(({ label, href, fileName }) => (
             <a
