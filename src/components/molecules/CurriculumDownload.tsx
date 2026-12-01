@@ -25,7 +25,7 @@ export const CurriculumDownload = ({
               href={cv.href}
               download={cv.fileName}
               onClick={handleDownload}
-              className="focus-visible:ring-primary hover:text-primary text-nowrap hover:rounded-sm hover:bg-transparent focus-visible:ring-2"
+              className="focus-visible:ring-primary hover:text-primary text-nowrap hover:bg-transparent focus-visible:ring-2"
             >
               {cv.label}
             </a>
