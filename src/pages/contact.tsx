@@ -8,7 +8,7 @@ const MAILTO_URL = `mailto:${EMAIL}?subject=42-website-contact`;
 
 export function ContactPage() {
   return (
-    <Layout classContent="px-4 lg:px-0">
+    <Layout>
       <header>
         <h1>Mettiamoci in Contatto</h1>
         <p className="text-base-content/70 mt-2 max-w-2xl">

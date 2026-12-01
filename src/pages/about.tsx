@@ -10,7 +10,7 @@ import {
 
 export function AboutPage() {
   return (
-    <Layout classContent="px-4 lg:px-0">
+    <Layout>
       <h1 className="sr-only">Chi sono</h1>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
