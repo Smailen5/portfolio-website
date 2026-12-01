@@ -3,7 +3,7 @@ import { TechPillars, Hero, LastProjects } from '@/components/organisms';
 
 export function HomePage() {
   return (
-    <Layout classContent="flex flex-col flex-nowrap gap-40 pt-12 md:items-center">
+    <Layout classContent="flex flex-col flex-nowrap gap-20 md:gap-40 pt-12 md:items-center">
       <Hero />
       <LastProjects />
       <TechPillars />
