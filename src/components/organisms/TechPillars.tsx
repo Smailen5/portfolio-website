@@ -54,7 +54,7 @@ export const TechPillars = () => {
         {pillars.map(pillar => (
           <article
             key={pillar.title}
-            className="bg-base-300 border-primary/40 flex flex-col gap-4 rounded-lg border p-6"
+            className="bg-base-300 border-primary/40 flex flex-col gap-4 rounded-lg border p-6 last:md:max-lg:col-span-2 last:md:max-lg:mx-auto last:md:max-lg:w-[calc(50%-0.5rem)]"
           >
             <div className="flex items-start justify-between gap-4">
               <h3 className="text-primary text-lg font-bold">{pillar.title}</h3>
