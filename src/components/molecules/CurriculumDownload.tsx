@@ -13,19 +13,19 @@ export const CurriculumDownload = ({
   };
 
   return (
-    <details className="dropdown">
+    <details className="dropdown lg:dropdown-end">
       <summary className="m-1 text-base font-semibold lg:cursor-pointer">
         Curriculum
       </summary>
 
-      <ul className="dropdown-content menu rounded-box bg-base-100 z-10 w-52 p-2 shadow-sm">
+      <ul className="dropdown-content menu bg-base-300 border-primary/40 z-10 mt-4 w-auto rounded-lg border p-2 shadow-sm">
         {CURRICULUM_FILES.map(cv => (
           <li key={cv.href}>
             <a
               href={cv.href}
               download={cv.fileName}
               onClick={handleDownload}
-              className="focus-visible:ring-primary focus-visible:ring-2"
+              className="focus-visible:ring-primary hover:text-primary text-nowrap hover:rounded-sm hover:bg-transparent focus-visible:ring-2"
             >
               {cv.label}
             </a>
