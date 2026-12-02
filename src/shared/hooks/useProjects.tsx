@@ -9,7 +9,6 @@ interface ProjectsCache {
 
 let cache: ProjectsCache | null = null;
 const STALE_TIME_MS = 5 * 60 * 1000; // 5 minuti
-const MIN_LOADING_MS = 300; // tempo minimo di visualizzazione del loading
 
 interface UseProjectsReturn {
   projects: Project[];
@@ -19,8 +18,31 @@ interface UseProjectsReturn {
   retry: () => void;
 }
 
-async function fetchProjects(signal: AbortSignal): Promise<Project[]> {
-  const response = await fetch(`${API_URL}/api/projects`, { signal });
+async function fetchFromServer(signal: AbortSignal): Promise<Project[]> {
+  const timeController = new AbortController();
+  const timer = window.setTimeout(() => timeController.abort(), 2500);
+
+  const onParentAbort = () => timeController.abort();
+  if (signal.aborted) {
+    timeController.abort();
+  } else {
+    signal.addEventListener('abort', onParentAbort, { once: true });
+  }
+
+  try {
+    const response = await fetch(`${API_URL}/api/projects`, {
+      signal: timeController.signal,
+    });
+    if (!response.ok) throw new Error(`Richiesta fallita: ${response.status}`);
+    return await response.json();
+  } finally {
+    window.clearTimeout(timer);
+    signal.removeEventListener('abort', onParentAbort);
+  }
+}
+
+async function fetchSnapshot(signal: AbortSignal): Promise<Project[]> {
+  const response = await fetch('/data/projects.json', { signal });
   if (!response.ok) throw new Error(`Richiesta fallita: ${response.status}`);
   return response.json();
 }
@@ -30,7 +52,6 @@ async function fetchProjects(signal: AbortSignal): Promise<Project[]> {
  * non viene emessa nessuna richiesta.
  * Le richieste in volo vengono annullate quando il componente che
  * usa l'hook si smonta (es. cambio di route).
- * Il loading resta visibile per almeno `MIN_LOADING_MS` ms (anti-flash).
  * @returns stato dei progetti, loading, errore e funzione di retry
  */
 export function useProjects(): UseProjectsReturn {
@@ -44,35 +65,45 @@ export function useProjects(): UseProjectsReturn {
     controllerRef.current?.abort();
     const controller = new AbortController();
     controllerRef.current = controller;
-    const startedAt = Date.now();
-    setIsLoading(true);
-    setError(null);
-    fetchProjects(controller.signal)
-      .then(data => {
-        cache = { data, timestamp: Date.now() };
-        setProjects(data);
-      })
-      .catch(err => {
-        if (err.name === 'AbortError') return; // ignora abort error
-        const normalizedError =
-          err instanceof Error
-            ? err
-            : new Error('Errore nel recupero dei progetti');
-        setError(normalizedError);
-        setProjects([]);
-      })
-      .finally(() => {
-        // una fetch annullata non deve spegnere il loading di quella nuova
-        if (controller.signal.aborted) return;
-        // mantiene visibile il loading per almeno MIN_LOADING_MS
-        const remaining = Math.max(
-          0,
-          MIN_LOADING_MS - (Date.now() - startedAt)
-        );
-        window.setTimeout(() => {
-          if (!controller.signal.aborted) setIsLoading(false);
-        }, remaining);
-      });
+
+    const run = async () => {
+      setError(null);
+
+      if (cache === null) {
+        setIsLoading(true);
+        try {
+          const snapshot = await fetchSnapshot(controller.signal);
+          if (controller.signal.aborted) return;
+          cache = { data: snapshot, timestamp: Date.now() };
+          setProjects(snapshot);
+          setIsLoading(false);
+        } catch (err) {
+          if (controller.signal.aborted) return;
+          if (err instanceof Error && err.name === 'AbortError') return;
+          const normalizedError =
+            err instanceof Error
+              ? err
+              : new Error('Errore nel recupero dei progetti');
+          setError(normalizedError);
+          setProjects([]);
+          setIsLoading(false);
+          return;
+        }
+      }
+
+      try {
+        const fresh = await fetchFromServer(controller.signal);
+        if (controller.signal.aborted || !Array.isArray(fresh)) return;
+        if (JSON.stringify(fresh) !== JSON.stringify(cache?.data)) {
+          cache = { data: fresh, timestamp: Date.now() };
+          setProjects(fresh);
+        }
+      } catch {
+        //! Fallback silenzioso: restano visibili i dati dello snapshot o della cache
+      }
+    };
+
+    void run();
   }, []);
 
   useEffect(() => {
