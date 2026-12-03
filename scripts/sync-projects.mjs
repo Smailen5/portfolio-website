@@ -1,6 +1,8 @@
 import { access, mkdir, readdir, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
+const force = process.argv.includes('--force');
+
 const API_URL =
   process.env.VITE_API_URL ?? 'https://server-api.smailenvargas.com';
 
@@ -57,7 +59,7 @@ async function main() {
       expectedFiles.add(filename);
 
       const destPath = path.join('public/screenshots', filename);
-      if (!(await fileExists(destPath))) {
+      if (force || !(await fileExists(destPath))) {
         await fetchImages(imgPath, destPath);
       }
     }
