@@ -126,4 +126,15 @@ export default [
   {
     ignores: ["dist", "test-db.js", ".netlify/**/*"],
   },
+  {
+    files: ["scripts/**/*.mjs"],
+    languageOptions: {
+      globals: {
+        process: "readonly",
+        fetch: "readonly",
+        console: "readonly",
+        Buffer: "readonly",
+      },
+    },
+  },
 ];
