@@ -3,7 +3,7 @@ import { Project } from '@/shared/types/projects';
 import { getLiveUrl } from '@/shared/utils/getLiveUrl';
 import { getProjectYear } from '@/shared/utils/getProjectYear';
 import { nameCorrect } from '@/shared/utils/nameCorrect';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 
 /**
  * Componente CardProject - Card per visualizzare un singolo progetto
@@ -32,9 +32,21 @@ export const CardProject = ({
   }, [technologies]);
 
   const formattedName = nameCorrect(name);
-  const firstImage = imagesUrl[0] ? `${API_URL}${imagesUrl[0]}` : undefined;
+  const imagePreview = imagesUrl[0];
+  const [imgSrc, setImgSrc] = useState<string | undefined>(imagePreview);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [hasError, setHasError] = useState(!imagePreview);
   const liveUrl = getLiveUrl(readmeContent);
   const year = getProjectYear(createdAt);
+
+  const handleImageError = () => {
+    if (imagePreview && imgSrc === imagePreview && API_URL) {
+      setIsLoaded(false);
+      setImgSrc(`${API_URL}${imagePreview}`);
+      return;
+    }
+    setHasError(true);
+  };
 
   return (
     //* PROGETTO SINGOLO */
@@ -45,14 +57,22 @@ export const CardProject = ({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Visualizza il progetto ${formattedName} su GitHub`}
-          className="border-primary/40 block overflow-hidden rounded-lg border"
+          className="border-primary/40 block w-full overflow-hidden rounded-lg border"
         >
-          <img
-            src={firstImage}
-            alt={`Screenshot del progetto ${formattedName}`}
-            className="aspect-video w-full object-cover object-top transition-transform duration-300 lg:hover:scale-105"
-            loading="lazy"
-          />
+          {hasError ? (
+            <div className="bg-base-200 text-base-content/60 flex aspect-video items-center justify-center text-sm">
+              Anteprima non disponibile
+            </div>
+          ) : (
+            <img
+              src={imgSrc}
+              alt={`Screenshot del progetto ${formattedName}`}
+              onLoad={() => setIsLoaded(true)}
+              onError={handleImageError}
+              className={`aspect-video w-full object-cover object-top motion-safe:transition-[scale,opacity] motion-safe:duration-500 motion-reduce:transition-none lg:hover:scale-105 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
+              loading="lazy"
+            />
+          )}
         </a>
         {year && (
           <span className="badge badge-outline border-primary/40 bg-base-100/80 absolute top-5 right-5 rounded-md text-xs backdrop-blur-sm">
