@@ -65,6 +65,7 @@ export const CardProject = ({
             </div>
           ) : (
             <img
+              key={imagePreview}
               src={imgSrc}
               alt={`Screenshot del progetto ${formattedName}`}
               onLoad={() => setIsLoaded(true)}
