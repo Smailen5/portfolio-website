@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [6.4.0](https://github.com/Smailen5/portfolio-website/compare/v6.3.0...v6.4.0) (2026-12-04)
+
+
+### Features
+
+* aggiorna palette colori del tema e corregge contrasto wcag aa ([#358](https://github.com/Smailen5/portfolio-website/issues/358)) ([e947b29](https://github.com/Smailen5/portfolio-website/commit/e947b29b7d219e2420c9daacac4f18835a55926b))
+* carica i progetti da public con revalidation dal server ([#357](https://github.com/Smailen5/portfolio-website/issues/357)) ([22f2274](https://github.com/Smailen5/portfolio-website/commit/22f22743e4dc1b5b800978051abfadda4de77c0d))
+
+
+### Bug Fixes
+
+* aggiunge meta tags statici in index.html ([#342](https://github.com/Smailen5/portfolio-website/issues/342)) ([8916938](https://github.com/Smailen5/portfolio-website/commit/89169381ae3d90117a8b00297913c4adba71e1cc))
+* aggiunge padding laterale sul Layout per tutte le pagine ([#350](https://github.com/Smailen5/portfolio-website/issues/350)) ([98c7bd9](https://github.com/Smailen5/portfolio-website/commit/98c7bd951e74ddd2fe1a680003c41cc7cd0856d3))
+* allinea il dropdown curriculum nella navbar desktop ([#356](https://github.com/Smailen5/portfolio-website/issues/356)) ([e6bc58b](https://github.com/Smailen5/portfolio-website/commit/e6bc58bc7479989b6fe5c5ad2f281bb61ef663ad))
+* allinea il testo a sinistra per tutto il footer ([#340](https://github.com/Smailen5/portfolio-website/issues/340)) ([98897e7](https://github.com/Smailen5/portfolio-website/commit/98897e7421aeef7dd9a51e9c1bc712e1617a015b))
+* centra l'ultima card della griglia TechPillars tra md e lg ([#355](https://github.com/Smailen5/portfolio-website/issues/355)) ([b07da55](https://github.com/Smailen5/portfolio-website/commit/b07da5552d0e86fc1a4dcede684858534c0e94ee))
+* imposta gap-20 sotto md e mantiene gap-40 da md in su ([#354](https://github.com/Smailen5/portfolio-website/issues/354)) ([3976f93](https://github.com/Smailen5/portfolio-website/commit/3976f93f9aa1e3502fe3f085bf7e87a575531737))
+* promuove a h1 il nome visibile nella hero della home ([#337](https://github.com/Smailen5/portfolio-website/issues/337)) ([4d90014](https://github.com/Smailen5/portfolio-website/commit/4d900147a7bcaae1e416c82273beddf072e2271d))
+* rimuove la data fissa dalla descrizione del CV in contatti ([#349](https://github.com/Smailen5/portfolio-website/issues/349)) ([cfb9ea4](https://github.com/Smailen5/portfolio-website/commit/cfb9ea4ce0447ee41fd59dc9b286f33a51c6fab3))
+* uniforma i testi in italiano e rimuove capitalize dai titoli ([#339](https://github.com/Smailen5/portfolio-website/issues/339)) ([ee72692](https://github.com/Smailen5/portfolio-website/commit/ee726920d539bae9c00e70637bcf884a422c7b22))
+
 ## [6.3.0](https://github.com/Smailen5/portfolio-website/compare/v6.2.0...v6.3.0) (2026-11-16)
 
 
