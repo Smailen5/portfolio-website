@@ -66,15 +66,15 @@ export const OPEN_GRAPH_TAGS = [
   },
   {
     property: 'og:image',
-    content: `${SITE_INFO.url}/images/immagine-sito.jpeg`,
+    content: `${SITE_INFO.url}/images/site-preview.jpeg`,
   },
   {
     property: 'og:image:width',
-    content: '1515',
+    content: '1200',
   },
   {
     property: 'og:image:height',
-    content: '826',
+    content: '630',
   },
   {
     property: 'og:image:alt',
