@@ -23,10 +23,10 @@ export const SocialIcons = () => {
           href={link}
           target="_blank"
           rel="noopener noreferrer"
-          className="group bg-accent flex items-center gap-2 rounded-full p-2 transition-all duration-700 md:gap-0 md:hover:gap-3"
+          className="group bg-base-300 border-base-content/15 flex items-center gap-2 rounded-full border p-2 transition-all duration-700 md:gap-0 md:hover:gap-3"
         >
           <img src={icons[icon]} alt="" className="size-5" />
-          <span className="text-primary-content overflow-hidden leading-none font-semibold whitespace-nowrap uppercase transition-all duration-700 group-hover:max-w-xs md:max-w-0 md:opacity-0 group-hover:md:opacity-100">
+          <span className="text-base-content overflow-hidden leading-none font-semibold whitespace-nowrap uppercase transition-all duration-700 group-hover:max-w-xs md:max-w-0 md:opacity-0 group-hover:md:opacity-100">
             {name}
           </span>
         </a>
