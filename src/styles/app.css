@@ -46,28 +46,28 @@
   prefersdark: true;
   color-scheme: 'dark';
 
-  /* Superfici e testo base */
-  --color-base-100: #090a12; /* Sfondo principale dell'intera pagina (Deep Void) */
-  --color-base-200: #121324; /* Sfondo di Card, riquadri e sezioni in rilievo */
-  --color-base-300: #1c1d36; /* Bordi di card, divisori e linee sottili */
-  --color-base-content: #f8fafc; /* Testo principale e titoli (Bianco ghiaccio AAA) */
+  /* Superfici e testo base (neutri scuri) */
+  --color-base-100: #09090b; /* Sfondo principale della pagina */
+  --color-base-200: #18181b; /* Sfondo di sezioni e riquadri in rilievo */
+  --color-base-300: #27272a; /* Sfondo card, menu e divisori */
+  --color-base-content: #fafafa; /* Testo principale e titoli */
 
-  /* BRAND MONOCROMATICO (3 Livelli di Viola Neon) */
-  /* Livello 1: Azione pricipale (CTA, link hover, focus, nome hero) */
-  --color-primary: #a855f7; /* Viola Neon viavace */
-  --color-primary-content: #090a12; /* Testo scuro a contrasto per bottoni primari */
+  /* Colori brand e gerarchia visiva */
+  /* Livello 1: Azione principale (CTA, link hover, focus, nome hero) */
+  --color-primary: #c084fc; /* Viola accento ad alto contrasto */
+  --color-primary-content: #09090b; /* Testo scuro a contrasto per bottoni primari */
 
-  /* Livello 2: Struttura visiva (Titoli h2, bordi illuminati, glow) */
-  --color-secondary: #c084fc; /* Lilla elettrico chiaro */
-  --color-secondary-content: #090a12; /* Testo su sfondi secondari */
+  /* Livello 2: Struttura visiva (Titoli h2 e gerarchia neutra) */
+  --color-secondary: #e4e4e7; /* Grigio chiaro neutro per titoli h2 */
+  --color-secondary-content: #09090b; /* Testo su sfondi secondari */
 
-  /* Livello 3: Punti focali speciali (componente <Strong>, sticker, badge) */
-  --color-accent: #8b5cf6; /* Deep Violet per sfondi evidenziati */
-  --color-accent-content: #ffffff; /* Testo bianco dentro lo <Strong> */
+  /* Livello 3: Punti focali speciali (componente <Strong>, badge evidenziati) */
+  --color-accent: #7e22ce; /* Viola profondo per sfondi evidenziati */
+  --color-accent-content: #ffffff; /* Testo bianco dentro <Strong> */
 
-  /* Neutri scuri (Pulsanti secondari tipo "Contattami", footer, tag disattivati) */
-  --color-neutral: #1e1b2e;
-  --color-neutral-content: #f8fafc;
+  /* Neutri scuri (Pulsanti secondari, footer, tag disattivati) */
+  --color-neutral: #18181b;
+  --color-neutral-content: #fafafa;
 
   /* Stati semantici */
   --color-info: oklch(74% 0.16 232.661);
